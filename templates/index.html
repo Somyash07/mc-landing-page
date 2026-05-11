@@ -6,6 +6,7 @@
     <title>MyClass | AI powered Attendance System</title>
     <link rel="stylesheet" href="{{url_for('static',filename='css/styles.css')}}">
     <link rel="icon" type="image/png" href="{{url_for('static',filename='img/logo.png')}}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
     <nav class="navbar">
@@ -19,7 +20,8 @@
             <a href="#">Home</a>
             <a href="#features">Features</a>
             <a href="#journey">Journey</a>
-            <a href="#teach">Teach Stack</a>
+            <a href="#tech">Tech Stack</a>
+            <a href="https://www.linkedin.com/in/somya-sharma-93341124a/" target="_blank">Connect</a>
         </div>
 
 
@@ -63,6 +65,407 @@
 
 
     </header>
+
+
+
+
+
+
+
+
+    <section id="features" class="features">
+        
+        <h2>Innovative Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="f-icon-box">📷</div>
+                    <h3>AI face Analysis</h3>
+                    <p>Advance neural networks recognize every student's face from a single class photo, making attendance instant and accurate</p>
+            </div>
+
+            
+            <div class="feature-card">
+                <div class="f-icon-box">🎙️</div>
+                    <h3>Sequential Voice Id</h3>
+                    <p>Student say "Present" one-by-one, and our audio-AI matches thier voice biometrics against stored embeddings in real-time.</p>
+            </div>
+
+            
+            <div class="feature-card">
+                <div class="f-icon-box">📲</div>
+                    <h3>QR-Driven Roster</h3>
+                    <p>Course codes generate unique QR codes for instant student enrollment. No more manual entry or data management headaches.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+<section id="journey" class="teacher-flow">
+
+    <div class="flow-container">
+
+        <div class="section-tag" style="text-align:center; margin-bottom:40px; display:block;">
+            -- WorkFlow --
+        </div>
+
+        <h2 style="text-align:center; font-size:3.5rem; margin-bottom:80px;">
+            The Teacher's Journey
+        </h2>
+
+
+        <!-- STEP 01 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 01</div>
+
+                <h3>Secure Login</h3>
+
+                <p>
+                    Start your session with our high-security authentication portal.
+                    Your data is encrypted and synced across all your devices.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-1-login.png')}}" alt="flow image">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 02 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 02</div>
+
+                <h3>Interactive Dashboard</h3>
+
+                <p>
+                    Manage all your subjects, attendance logs, and student rosters
+                    from a single, beautiful unified stream.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-2-dashboard.png')}}" alt="flow image">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 03 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 03</div>
+
+                <h3>Course Management</h3>
+
+                <p>
+                    Creating a new subject is a breeze. Just name it,
+                    and MyClass generates everything you need to start tracking.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-3-create-course.png')}}" alt="flow image">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 04 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 04</div>
+
+                <h3>FaceID Attendance</h3>
+
+                <p>
+                    Use high-speed computer vision to scan the entire room.
+                    Our AI identifies every student from a single class photo in milliseconds.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-5.2-photo-attendance.png')}}" alt="flow image">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 05 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 05</div>
+
+                <h3>Voice ID Attendance</h3>
+
+                <p>
+                    Switch to voice mode for a futuristic roll-call.
+                    Students speak sequentially, and our AI matches their unique voice signatures.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-5.1-photo-attendance.png')}}" alt="flow image">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 06 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 06</div>
+
+                <h3>Actionable Records</h3>
+
+                <p>
+                    Review and manage historical logs. View confidence scores,
+                    download CSV reports, and track long-term attendance.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-5-see-stored-records.png')}}" alt="flow image">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <section id="tech" class="tech-stack">
+        <div class="section-tag">-- Our Backend --</div>
+        <h2>Advanced Tech Stack</h2>
+
+
+        <div class="tech-grid">
+
+            <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">⚡</div>
+                    <h4>Streamlit & Flask</h4>
+                    <p>Reactive frontend architecture paired with a robust Flask landing layer.</p>
+                    <span class="tech-tag">Platform</span>
+                </div>
+            </div>
+
+
+            <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">👁️</div>
+                    <h4>Face Registration</h4>
+                    <p>Leveraging FaceRecognition and Dlib for high-fidelity facial biometrics.</p>
+                    <span class="tech-tag">Vision AI</span>
+                </div>
+            </div>
+
+
+            <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">🎙️</div>
+                    <h4>Voice Embeddings</h4>
+                    <p>Utilizing resemblyzer and Librosa for unique student voice signatures.</p>
+                    <span class="tech-tag">Audio AI</span>
+                </div>
+            </div>
+
+
+            <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">☁️</div>
+                    <h4>Supabase Cloud</h4>
+                    <p>Real-time PostgreSQL infrastructure with secure auth and sync.</p>
+                    <span class="tech-tag">Storage</span>
+                </div>
+            </div>
+
+
+            
+        </div>
+
+
+
+    </section>
+
+
+
+
+
+<section id="student-journey" class="teacher-flow">
+
+    <div class="flow-container">
+
+        <div class="section-tag" style="text-align:center; margin-bottom:40px; display:block;">
+            -- WorkFlow --
+        </div>
+
+        <h2 style="text-align:center; font-size:3.5rem; margin-bottom:80px;">
+            The Student's Journey
+        </h2>
+
+
+        <!-- STEP 01 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 01</div>
+
+                <h3>Instant Enrollment</h3>
+
+                <p>
+                    Student join courses in seconds using unique QR codes or course links provided by their teachers. No tedious sign-up forms.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/student-enroll.png')}}" alt="flow image">
+            </div>
+
+        </div>
+
+        <!-- STEP 02 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 02</div>
+
+                <h3>Student Dashboard</h3>
+
+                <p>
+                    Access all your enrolled subjects, attendance history,
+                    and classroom activity from one personalized AI-powered dashboard.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/student-dashboard.png')}}" alt="Student Dashboard">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 03 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 03</div>
+
+                <h3>Instant Course Enrollment</h3>
+
+                <p>
+                    Join classrooms instantly using secure subject codes
+                    and become part of your AI-powered learning environment in seconds.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/student-course.png')}}" alt="Course Enrollment">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 04 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 04</div>
+
+                <h3>FaceID Attendance</h3>
+
+                <p>
+                    Simply look into the camera and let advanced facial recognition
+                    mark your attendance instantly with speed and precision.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/student-faceid.png')}}" alt="Face Attendance">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 05 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 05</div>
+
+                <h3>Voice Attendance</h3>
+
+                <p>
+                    Record your voice securely and let our AI voice biometrics
+                    verify your identity during smart attendance sessions.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/student-voice.png')}}" alt="Voice Attendance">
+            </div>
+
+        </div>
+
+
+        <!-- STEP 06 -->
+        <div class="flow-step">
+
+            <div class="flow-content">
+                <div class="step-badge">STEP 06</div>
+
+                <h3>Attendance Insights</h3>
+
+                <p>
+                    Track your attendance percentage, monitor class participation,
+                    and stay informed with real-time academic insights.
+                </p>
+            </div>
+
+            <div class="flow-image">
+                <img src="{{url_for('static',filename='img/demo/student-records.png')}}" alt="Attendance Insights">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+    <section class="purple-section">
+        <h2>Ready to upgrade your classroom?</h2>
+        <p>Join thousands of educators who have simplified thier day with MyClass. The smartest AI powered attendance system is just one click.</p>
+        <a href="https://myclass-main.streamlit.app/" class="btn-white">Start AI Attendance Now</a>
+    </section>
+
+
+
+
+
+
 
 
     <footer class="main-footer">
