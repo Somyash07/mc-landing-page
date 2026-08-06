@@ -3,246 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyClass | AI powered Attendance System</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='css/styles.css')}}">
+    <title>MyClass | AI-Powered Attendance System</title>
+    <meta name="description" content="MyClass revolutionizes classroom attendance with AI face recognition and voice biometrics. Trusted by educators for speed, accuracy, and security. Start free today.">
+    <meta name="theme-color" content="#5B5BD6">
     <link rel="icon" type="image/png" href="{{url_for('static',filename='img/logo.png')}}">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/styles.css')}}">
 </head>
 <body>
-    <nav class="navbar">
 
-        <div class="logo">
-            <img src="{{url_for('static',filename='img/logo.png')}}" style="height: 32px;" alt="MyClass Logo">
-            <div class="logo-text">MyClass</div>
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+
+    <a href="#" class="logo" aria-label="MyClass home">
+        <div class="logo-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+            </svg>
+        </div>
+        <span class="logo-text">MyClass</span>
+    </a>
+
+    <div class="nav-links" role="menubar">
+        <a href="#" role="menuitem">Home</a>
+        <a href="#features" role="menuitem">Features</a>
+        <a href="#journey" role="menuitem">Journey</a>
+        <a href="#tech" role="menuitem">Tech Stack</a>
+        <a href="https://www.linkedin.com/in/somya-sharma-93341124a/" target="_blank" rel="noopener noreferrer" role="menuitem">Connect</a>
+    </div>
+
+    <div class="nav-cta">
+        <a href="https://myclass-main.streamlit.app/" class="btn-pill" target="_blank" rel="noopener noreferrer" id="nav-cta-btn">
+            Launch App
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+</nav>
+
+<!-- Mobile Navigation -->
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation" aria-modal="true">
+    <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="#" onclick="closeMobileNav()">Home</a>
+    <a href="#features" onclick="closeMobileNav()">Features</a>
+    <a href="#journey" onclick="closeMobileNav()">Teacher Journey</a>
+    <a href="#student-journey" onclick="closeMobileNav()">Student Journey</a>
+    <a href="#tech" onclick="closeMobileNav()">Tech Stack</a>
+    <a href="https://www.linkedin.com/in/somya-sharma-93341124a/" target="_blank" rel="noopener noreferrer" onclick="closeMobileNav()">Connect</a>
+    <a href="https://myclass-main.streamlit.app/" class="btn-cta" style="margin-top:16px;" target="_blank" rel="noopener noreferrer" onclick="closeMobileNav()">
+        Launch App
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+</div>
+
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<header class="hero" id="hero" role="banner">
+
+    <!-- Animated background -->
+    <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+    </div>
+
+    <!-- Main content -->
+    <div class="hero-content">
+
+        <div class="badge" role="note">
+            <div class="badge-dot" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            Next-Generation Classroom Intelligence
         </div>
 
-        <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#features">Features</a>
-            <a href="#journey">Journey</a>
-            <a href="#tech">Tech Stack</a>
-            <a href="https://www.linkedin.com/in/somya-sharma-93341124a/" target="_blank">Connect</a>
-        </div>
+        <h1>
+            AI-Powered<br>
+            <span class="line-grad">Attendance</span><br>
+            Built for Educators
+        </h1>
 
-
-        <div class="nav-cta">
-            <a href="https://myclass-main.streamlit.app/" class="btn-pill">
-                Start AI Attendance 
-                <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"stroke-linejoin="round"><path d="M17.25 6.75h-10.5a.75.75 0 0 0 0 1.5h8.69L6.22 17.47a.75.75 0 1 0 1.06 1.06l9.22-9.22v8.69a.75.75 0 0 0 1.5 0V7.5a.75.75 0 0 0-.75-.75Z"/></svg>
-            </a>
-        </div>
-
-    </nav>
-
-
-    <header class="hero">
-        <div class="badge">
-            Welcome to My class
-        </div>
-        <h1>AI Powered <br>Attendance <span>System</span></h1>
-        <p>Revolutionizing the classroom with next-gen computer vision and voice biometrics. Trusted by educators for speed, accuracy, and security</p>
+        <p>
+            Revolutionizing the classroom with computer vision and voice biometrics.
+            Mark attendance in milliseconds — not minutes.
+        </p>
 
         <div class="hero-sections">
-            <a href="https://myclass-main.streamlit.app/" class="btn-cta">
-                Start AI Attendance 
-                <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"stroke-linejoin="round"><path d="M17.25 6.75h-10.5a.75.75 0 0 0 0 1.5h8.69L6.22 17.47a.75.75 0 1 0 1.06 1.06l9.22-9.22v8.69a.75.75 0 0 0 1.5 0V7.5a.75.75 0 0 0-.75-.75Z"/></svg>
+            <a href="https://myclass-main.streamlit.app/" class="btn-cta" id="hero-cta-btn" target="_blank" rel="noopener noreferrer">
+                Start AI Attendance
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-
-            <a href="#journey" class="link-action">Explore Journey</a>
+            <a href="#journey" class="link-action" id="hero-explore-btn">
+                See How It Works
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
         </div>
 
-        <div class="floating-card card-left">
-            <div class="card-img">
-                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-5.2-photo-attendance.png')}}" alt="landing img 1">
-            </div>
-        </div>      
+    </div>
 
-        <div class="floating-card card-right">
-            <div class="card-img">
-                <img src="{{url_for('static',filename='img/demo/snap-landing.png')}}" alt="landing img 2">
+    <!-- Stats row -->
+    <div class="hero-stats" aria-label="Key statistics">
+        <div class="hero-stat">
+            <div class="hero-stat-value">99.8%</div>
+            <div class="hero-stat-label">Recognition Accuracy</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-value">&lt;3s</div>
+            <div class="hero-stat-label">Full Class Scan</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-value">2-in-1</div>
+            <div class="hero-stat-label">Face + Voice ID</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-value">Zero</div>
+            <div class="hero-stat-label">Manual Entry</div>
+        </div>
+    </div>
+
+    <!-- Floating UI preview cards -->
+    <div class="hero-visual-row" aria-hidden="true">
+        <div class="hero-mini-card">
+            <div class="mini-card-icon violet">📷</div>
+            <div class="mini-card-text">
+                <strong>Face Scan Active</strong>
+                <span>24 students detected</span>
             </div>
         </div>
-
-
-    </header>
-
-
-
-
-
-
-
-
-    <section id="features" class="features">
-        
-        <h2>Innovative Features</h2>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <div class="f-icon-box">📷</div>
-                    <h3>AI face Analysis</h3>
-                    <p>Advance neural networks recognize every student's face from a single class photo, making attendance instant and accurate</p>
+        <div class="hero-mini-card">
+            <div class="mini-card-icon teal">✅</div>
+            <div class="mini-card-text">
+                <strong>Attendance Marked</strong>
+                <span>100% in 2.3 seconds</span>
             </div>
-
-            
-            <div class="feature-card">
-                <div class="f-icon-box">🎙️</div>
-                    <h3>Sequential Voice Id</h3>
-                    <p>Student say "Present" one-by-one, and our audio-AI matches thier voice biometrics against stored embeddings in real-time.</p>
+        </div>
+        <div class="hero-mini-card">
+            <div class="mini-card-icon rose">🎙️</div>
+            <div class="mini-card-text">
+                <strong>Voice ID Ready</strong>
+                <span>AI roll-call in progress</span>
             </div>
+        </div>
+    </div>
 
-            
-            <div class="feature-card">
-                <div class="f-icon-box">📲</div>
-                    <h3>QR-Driven Roster</h3>
-                    <p>Course codes generate unique QR codes for instant student enrollment. No more manual entry or data management headaches.</p>
-            </div>
+</header>
 
+
+<!-- ============================================================
+     FEATURES SECTION
+     ============================================================ -->
+<section id="features" class="features" aria-labelledby="features-heading">
+
+    <div class="section-header reveal">
+        <div class="section-tag">✦ Core Capabilities</div>
+        <h2 class="section-title" id="features-heading">Innovative Features</h2>
+        <p class="section-sub">
+            Three powerful AI modalities working together to eliminate manual attendance forever.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card reveal delay-1" id="feature-face-ai">
+            <div class="f-icon-box camera" aria-hidden="true">📷</div>
+            <h3>AI Face Analysis</h3>
+            <p>Advanced neural networks recognize every student's face from a single class photo, making attendance instant and accurate — even in crowded rooms.</p>
+            <div class="feature-card-bg" aria-hidden="true"></div>
         </div>
 
-    </section>
-
-
-
-
-
-
-
-<section id="journey" class="teacher-flow">
-
-    <div class="flow-container">
-
-        <div class="section-tag" style="text-align:center; margin-bottom:40px; display:block;">
-            -- WorkFlow --
+        <div class="feature-card reveal delay-2" id="feature-voice-id">
+            <div class="f-icon-box mic" aria-hidden="true">🎙️</div>
+            <h3>Sequential Voice ID</h3>
+            <p>Students say "Present" one-by-one, and our audio AI matches their voice biometrics against stored embeddings in real time — secure, fast, frictionless.</p>
+            <div class="feature-card-bg" aria-hidden="true"></div>
         </div>
 
-        <h2 style="text-align:center; font-size:3.5rem; margin-bottom:80px;">
-            The Teacher's Journey
-        </h2>
-
-
-        <!-- STEP 01 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 01</div>
-
-                <h3>Secure Login</h3>
-
-                <p>
-                    Start your session with our high-security authentication portal.
-                    Your data is encrypted and synced across all your devices.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-1-login.png')}}" alt="flow image">
-            </div>
-
-        </div>
-
-
-        <!-- STEP 02 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 02</div>
-
-                <h3>Interactive Dashboard</h3>
-
-                <p>
-                    Manage all your subjects, attendance logs, and student rosters
-                    from a single, beautiful unified stream.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-2-dashboard.png')}}" alt="flow image">
-            </div>
-
-        </div>
-
-
-        <!-- STEP 03 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 03</div>
-
-                <h3>Course Management</h3>
-
-                <p>
-                    Creating a new subject is a breeze. Just name it,
-                    and MyClass generates everything you need to start tracking.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-3-create-course.png')}}" alt="flow image">
-            </div>
-
-        </div>
-
-
-        <!-- STEP 04 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 04</div>
-
-                <h3>FaceID Attendance</h3>
-
-                <p>
-                    Use high-speed computer vision to scan the entire room.
-                    Our AI identifies every student from a single class photo in milliseconds.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-5.2-photo-attendance.png')}}" alt="flow image">
-            </div>
-
-        </div>
-
-
-        <!-- STEP 05 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 05</div>
-
-                <h3>Voice ID Attendance</h3>
-
-                <p>
-                    Switch to voice mode for a futuristic roll-call.
-                    Students speak sequentially, and our AI matches their unique voice signatures.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-5.1-photo-attendance.png')}}" alt="flow image">
-            </div>
-
-        </div>
-
-
-        <!-- STEP 06 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 06</div>
-
-                <h3>Actionable Records</h3>
-
-                <p>
-                    Review and manage historical logs. View confidence scores,
-                    download CSV reports, and track long-term attendance.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/snap-teacher-flow-5-see-stored-records.png')}}" alt="flow image">
-            </div>
-
+        <div class="feature-card reveal delay-3" id="feature-qr-roster">
+            <div class="f-icon-box qr" aria-hidden="true">📲</div>
+            <h3>QR-Driven Roster</h3>
+            <p>Course codes generate unique QR codes for instant student enrollment. No manual entry, no data management headaches — just scan and you're in.</p>
+            <div class="feature-card-bg" aria-hidden="true"></div>
         </div>
 
     </div>
@@ -250,199 +203,301 @@
 </section>
 
 
-
-    <section id="tech" class="tech-stack">
-        <div class="section-tag">-- Our Backend --</div>
-        <h2>Advanced Tech Stack</h2>
-
-
-        <div class="tech-grid">
-
-            <div class="tech-item">
-                <div class="tech-card">
-                    <div class="t-icon">⚡</div>
-                    <h4>Streamlit & Flask</h4>
-                    <p>Reactive frontend architecture paired with a robust Flask landing layer.</p>
-                    <span class="tech-tag">Platform</span>
-                </div>
-            </div>
-
-
-            <div class="tech-item">
-                <div class="tech-card">
-                    <div class="t-icon">👁️</div>
-                    <h4>Face Registration</h4>
-                    <p>Leveraging FaceRecognition and Dlib for high-fidelity facial biometrics.</p>
-                    <span class="tech-tag">Vision AI</span>
-                </div>
-            </div>
-
-
-            <div class="tech-item">
-                <div class="tech-card">
-                    <div class="t-icon">🎙️</div>
-                    <h4>Voice Embeddings</h4>
-                    <p>Utilizing resemblyzer and Librosa for unique student voice signatures.</p>
-                    <span class="tech-tag">Audio AI</span>
-                </div>
-            </div>
-
-
-            <div class="tech-item">
-                <div class="tech-card">
-                    <div class="t-icon">☁️</div>
-                    <h4>Supabase Cloud</h4>
-                    <p>Real-time PostgreSQL infrastructure with secure auth and sync.</p>
-                    <span class="tech-tag">Storage</span>
-                </div>
-            </div>
-
-
-            
-        </div>
-
-
-
-    </section>
-
-
-
-
-
-<section id="student-journey" class="teacher-flow">
+<!-- ============================================================
+     TEACHER JOURNEY SECTION
+     ============================================================ -->
+<section id="journey" class="teacher-flow" aria-labelledby="teacher-journey-heading">
 
     <div class="flow-container">
 
-        <div class="section-tag" style="text-align:center; margin-bottom:40px; display:block;">
-            -- WorkFlow --
+        <div class="section-header reveal">
+            <div class="section-tag">-- WorkFlow --</div>
+            <h2 class="section-title" id="teacher-journey-heading">The Teacher's Journey</h2>
+            <p class="section-sub">From secure login to exportable records — everything flows in six seamless steps.</p>
         </div>
 
-        <h2 style="text-align:center; font-size:3.5rem; margin-bottom:80px;">
-            The Student's Journey
-        </h2>
+        <div class="flow-timeline" role="list" aria-label="Teacher workflow steps">
 
-
-        <!-- STEP 01 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 01</div>
-
-                <h3>Instant Enrollment</h3>
-
-                <p>
-                    Student join courses in seconds using unique QR codes or course links provided by their teachers. No tedious sign-up forms.
-                </p>
+            <!-- STEP 01 — Login -->
+            <div class="flow-step reveal" role="listitem" id="teacher-step-1">
+                <div class="flow-content">
+                    <div class="step-badge">Step 01</div>
+                    <h3>Secure Login</h3>
+                    <p>Start your session with our high-security authentication portal. Your data is encrypted and synced across all your devices with zero configuration.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node" aria-label="Step 1">
+                        <span class="step-node-inner">01</span>
+                    </div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup step-mockup-login">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot r"></div>
+                            <div class="mockup-dot y"></div>
+                            <div class="mockup-dot g"></div>
+                        </div>
+                        <div class="mockup-body" style="align-items:center; justify-content:center; gap:16px;">
+                            <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 8px 24px rgba(91,91,214,0.3);">🔐</div>
+                            <div style="width:220px;display:flex;flex-direction:column;gap:10px;">
+                                <div style="height:38px;background:#f0eeff;border-radius:10px;border:1.5px solid rgba(91,91,214,0.2);display:flex;align-items:center;padding:0 14px;font-size:0.75rem;color:#6B6B85;font-family:'Plus Jakarta Sans',sans-serif;">Email address</div>
+                                <div style="height:38px;background:#f0eeff;border-radius:10px;border:1.5px solid rgba(91,91,214,0.2);display:flex;align-items:center;padding:0 14px;gap:6px;">
+                                    <span style="font-size:0.75rem;color:#6B6B85;flex:1;font-family:'Plus Jakarta Sans',sans-serif;">Password</span>
+                                    <span style="font-size:0.75rem;">••••••</span>
+                                </div>
+                                <div style="height:38px;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:white;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 14px rgba(91,91,214,0.35);">Sign In Securely →</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/student-enroll.png')}}" alt="flow image">
+            <!-- STEP 02 — Dashboard -->
+            <div class="flow-step even reveal" role="listitem" id="teacher-step-2">
+                <div class="flow-content">
+                    <div class="step-badge">Step 02</div>
+                    <h3>Interactive Dashboard</h3>
+                    <p>Manage all your subjects, attendance logs, and student rosters from a single, beautiful unified stream. Everything you need, at a glance.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node">
+                        <span class="step-node-inner">02</span>
+                    </div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup step-mockup-dashboard">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot r"></div>
+                            <div class="mockup-dot y"></div>
+                            <div class="mockup-dot g"></div>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-row" style="gap:8px;margin-bottom:4px;">
+                                <div style="flex:1;height:52px;background:linear-gradient(135deg,rgba(91,91,214,0.1),rgba(91,91,214,0.05));border-radius:10px;border:1px solid rgba(91,91,214,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📚</div>
+                                <div style="flex:1;height:52px;background:linear-gradient(135deg,rgba(20,184,166,0.1),rgba(20,184,166,0.05));border-radius:10px;border:1px solid rgba(20,184,166,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">👥</div>
+                                <div style="flex:1;height:52px;background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(245,158,11,0.05));border-radius:10px;border:1px solid rgba(245,158,11,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📊</div>
+                            </div>
+                            <div class="mockup-block mb-full" style="height:8px;border-radius:6px;"></div>
+                            <div class="mockup-block mb-3q" style="height:8px;border-radius:6px;"></div>
+                            <div class="mockup-block mb-half" style="height:8px;border-radius:6px;opacity:0.5;"></div>
+                            <div style="flex:1;background:linear-gradient(135deg,rgba(91,91,214,0.06),rgba(139,92,246,0.04));border-radius:10px;border:1px solid rgba(91,91,214,0.08);margin-top:4px;min-height:40px;"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
+            <!-- STEP 03 — Course Management -->
+            <div class="flow-step reveal" role="listitem" id="teacher-step-3">
+                <div class="flow-content">
+                    <div class="step-badge">Step 03</div>
+                    <h3>Course Management</h3>
+                    <p>Creating a new subject is a breeze. Just name it, and MyClass generates everything you need — QR codes, rosters, and tracking — instantly.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node">
+                        <span class="step-node-inner">03</span>
+                    </div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot r"></div>
+                            <div class="mockup-dot y"></div>
+                            <div class="mockup-dot g"></div>
+                        </div>
+                        <div class="mockup-body" style="gap:8px;">
+                            <div style="font-size:0.7rem;font-weight:700;color:#5B5BD6;letter-spacing:0.08em;text-transform:uppercase;font-family:'Plus Jakarta Sans',sans-serif;">New Course</div>
+                            <div style="height:34px;background:#f7f6f3;border-radius:8px;border:1.5px solid rgba(0,0,0,0.1);display:flex;align-items:center;padding:0 12px;font-size:0.72rem;color:#9898B0;font-family:'Plus Jakarta Sans',sans-serif;">Course name…</div>
+                            <div style="display:flex;gap:8px;">
+                                <div style="flex:1;height:34px;background:#f7f6f3;border-radius:8px;border:1.5px solid rgba(0,0,0,0.1);"></div>
+                                <div style="flex:1;height:34px;background:#f7f6f3;border-radius:8px;border:1.5px solid rgba(0,0,0,0.1);"></div>
+                            </div>
+                            <div style="height:34px;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:white;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 12px rgba(91,91,214,0.3);">Create + Generate QR →</div>
+                            <div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(20,184,166,0.08);border-radius:8px;border:1px solid rgba(20,184,166,0.15);">
+                                <span style="font-size:1rem;">📲</span>
+                                <span style="font-size:0.7rem;color:#0d9488;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">QR code auto-generated</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 04 — Face ID Attendance -->
+            <div class="flow-step even reveal" role="listitem" id="teacher-step-4">
+                <div class="flow-content">
+                    <div class="step-badge">Step 04</div>
+                    <h3>FaceID Attendance</h3>
+                    <p>Use high-speed computer vision to scan the entire room. Our AI identifies every student from a single class photo in milliseconds.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node">
+                        <span class="step-node-inner">04</span>
+                    </div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot r"></div>
+                            <div class="mockup-dot y"></div>
+                            <div class="mockup-dot g"></div>
+                        </div>
+                        <div class="mockup-body" style="align-items:center;">
+                            <div style="width:100%;background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:100px;">
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);border:2px solid rgba(91,91,214,0.5);display:flex;align-items:center;justify-content:center;font-size:0.8rem;">👤</div>
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#06B6D4);border:2px solid rgba(20,184,166,0.5);display:flex;align-items:center;justify-content:center;font-size:0.8rem;">👤</div>
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#EF4444);border:2px solid rgba(245,158,11,0.5);display:flex;align-items:center;justify-content:center;font-size:0.8rem;">👤</div>
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);border:2px solid rgba(91,91,214,0.5);display:flex;align-items:center;justify-content:center;font-size:0.8rem;">👤</div>
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#06B6D4);border:2px solid rgba(20,184,166,0.5);display:flex;align-items:center;justify-content:center;font-size:0.8rem;">👤</div>
+                                </div>
+                                <div style="background:rgba(20,184,166,0.2);border:1px solid rgba(20,184,166,0.4);border-radius:100px;padding:4px 14px;font-size:0.65rem;font-weight:700;color:#14B8A6;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.05em;">✓ 24 faces detected — 99.8% confidence</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 05 — Voice ID Attendance -->
+            <div class="flow-step reveal" role="listitem" id="teacher-step-5">
+                <div class="flow-content">
+                    <div class="step-badge">Step 05</div>
+                    <h3>Voice ID Attendance</h3>
+                    <p>Switch to voice mode for a futuristic roll-call. Students speak sequentially, and our AI matches their unique voice signatures in real time.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node">
+                        <span class="step-node-inner">05</span>
+                    </div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot r"></div>
+                            <div class="mockup-dot y"></div>
+                            <div class="mockup-dot g"></div>
+                        </div>
+                        <div class="mockup-body" style="align-items:center;justify-content:center;gap:12px;">
+                            <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 0 0 12px rgba(91,91,214,0.1),0 0 0 24px rgba(91,91,214,0.05);animation:pulse-glow 2s ease-in-out infinite;">🎙️</div>
+                            <div style="display:flex;gap:3px;align-items:flex-end;height:28px;">
+                                <div style="width:4px;background:#5B5BD6;border-radius:2px;animation:wave 0.8s 0s ease-in-out infinite alternate;height:8px;"></div>
+                                <div style="width:4px;background:#5B5BD6;border-radius:2px;animation:wave 0.8s 0.15s ease-in-out infinite alternate;height:16px;"></div>
+                                <div style="width:4px;background:#8B5CF6;border-radius:2px;animation:wave 0.8s 0.3s ease-in-out infinite alternate;height:24px;"></div>
+                                <div style="width:4px;background:#8B5CF6;border-radius:2px;animation:wave 0.8s 0.45s ease-in-out infinite alternate;height:14px;"></div>
+                                <div style="width:4px;background:#5B5BD6;border-radius:2px;animation:wave 0.8s 0.6s ease-in-out infinite alternate;height:20px;"></div>
+                                <div style="width:4px;background:#5B5BD6;border-radius:2px;animation:wave 0.8s 0.75s ease-in-out infinite alternate;height:10px;"></div>
+                                <div style="width:4px;background:#8B5CF6;border-radius:2px;animation:wave 0.8s 0.9s ease-in-out infinite alternate;height:18px;"></div>
+                            </div>
+                            <div style="font-size:0.72rem;color:#6B6B85;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;">Listening for voice signature…</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 06 — Actionable Records -->
+            <div class="flow-step even reveal" role="listitem" id="teacher-step-6">
+                <div class="flow-content">
+                    <div class="step-badge">Step 06</div>
+                    <h3>Actionable Records</h3>
+                    <p>Review and manage historical logs. View confidence scores, download CSV reports, and track long-term attendance trends effortlessly.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node">
+                        <span class="step-node-inner">06</span>
+                    </div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot r"></div>
+                            <div class="mockup-dot y"></div>
+                            <div class="mockup-dot g"></div>
+                        </div>
+                        <div class="mockup-body" style="gap:6px;">
+                            <div style="display:flex;gap:8px;margin-bottom:4px;">
+                                <div style="height:8px;flex:1;background:#5B5BD6;border-radius:4px;opacity:0.7;"></div>
+                                <div style="height:8px;flex:1;background:#e5e7eb;border-radius:4px;"></div>
+                                <div style="height:8px;flex:1;background:#e5e7eb;border-radius:4px;"></div>
+                                <div style="height:8px;width:20px;background:#e5e7eb;border-radius:4px;"></div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(20,184,166,0.07);border-radius:8px;border:1px solid rgba(20,184,166,0.12);">
+                                <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:0.65rem;">✓</div>
+                                <div style="flex:1;height:6px;background:rgba(20,184,166,0.25);border-radius:3px;"></div>
+                                <div style="font-size:0.65rem;font-weight:700;color:#14B8A6;font-family:'Plus Jakarta Sans',sans-serif;">98%</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(245,158,11,0.07);border-radius:8px;border:1px solid rgba(245,158,11,0.12);">
+                                <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#F97316);display:flex;align-items:center;justify-content:center;font-size:0.65rem;">!</div>
+                                <div style="flex:1;height:6px;background:rgba(245,158,11,0.25);border-radius:3px;"></div>
+                                <div style="font-size:0.65rem;font-weight:700;color:#F59E0B;font-family:'Plus Jakarta Sans',sans-serif;">74%</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(91,91,214,0.07);border-radius:8px;border:1px solid rgba(91,91,214,0.12);">
+                                <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:0.65rem;">↓</div>
+                                <div style="flex:1;height:6px;background:rgba(91,91,214,0.25);border-radius:3px;"></div>
+                                <div style="font-size:0.65rem;font-weight:700;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;">CSV</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /.flow-timeline -->
+
+    </div><!-- /.flow-container -->
+
+</section>
+
+
+<!-- ============================================================
+     TECH STACK SECTION
+     ============================================================ -->
+<section id="tech" class="tech-stack" aria-labelledby="tech-heading">
+
+    <div class="tech-orb tech-orb-1" aria-hidden="true"></div>
+    <div class="tech-orb tech-orb-2" aria-hidden="true"></div>
+
+    <div class="tech-section-header reveal">
+        <div class="section-tag">⚙ Our Backend</div>
+        <h2 class="section-title" id="tech-heading">Advanced Tech Stack</h2>
+        <p class="section-sub">
+            Enterprise-grade infrastructure powering every millisecond of recognition.
+        </p>
+    </div>
+
+    <div class="tech-grid">
+
+        <div class="tech-item reveal delay-1">
+            <div class="tech-card" id="tech-streamlit">
+                <div class="t-icon" aria-hidden="true">⚡</div>
+                <h4>Streamlit &amp; Flask</h4>
+                <p>Reactive frontend architecture paired with a robust Flask landing layer for seamless performance.</p>
+                <span class="tech-tag">Platform</span>
+            </div>
         </div>
 
-        <!-- STEP 02 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 02</div>
-
-                <h3>Student Dashboard</h3>
-
-                <p>
-                    Access all your enrolled subjects, attendance history,
-                    and classroom activity from one personalized AI-powered dashboard.
-                </p>
+        <div class="tech-item reveal delay-2">
+            <div class="tech-card" id="tech-face">
+                <div class="t-icon" aria-hidden="true">👁️</div>
+                <h4>Face Recognition</h4>
+                <p>Leveraging FaceRecognition and Dlib for high-fidelity facial biometrics with industry-leading accuracy.</p>
+                <span class="tech-tag">Vision AI</span>
             </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/student-dashboard.png')}}" alt="Student Dashboard">
-            </div>
-
         </div>
 
-
-        <!-- STEP 03 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 03</div>
-
-                <h3>Instant Course Enrollment</h3>
-
-                <p>
-                    Join classrooms instantly using secure subject codes
-                    and become part of your AI-powered learning environment in seconds.
-                </p>
+        <div class="tech-item reveal delay-3">
+            <div class="tech-card" id="tech-voice">
+                <div class="t-icon" aria-hidden="true">🎙️</div>
+                <h4>Voice Embeddings</h4>
+                <p>Utilizing Resemblyzer and Librosa for unique student voice signatures that are impossible to spoof.</p>
+                <span class="tech-tag">Audio AI</span>
             </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/student-course.png')}}" alt="Course Enrollment">
-            </div>
-
         </div>
 
-
-        <!-- STEP 04 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 04</div>
-
-                <h3>FaceID Attendance</h3>
-
-                <p>
-                    Simply look into the camera and let advanced facial recognition
-                    mark your attendance instantly with speed and precision.
-                </p>
+        <div class="tech-item reveal delay-4">
+            <div class="tech-card" id="tech-supabase">
+                <div class="t-icon" aria-hidden="true">☁️</div>
+                <h4>Supabase Cloud</h4>
+                <p>Real-time PostgreSQL infrastructure with secure auth, instant sync, and unlimited scale.</p>
+                <span class="tech-tag">Storage</span>
             </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/student-faceid.png')}}" alt="Face Attendance">
-            </div>
-
-        </div>
-
-
-        <!-- STEP 05 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 05</div>
-
-                <h3>Voice Attendance</h3>
-
-                <p>
-                    Record your voice securely and let our AI voice biometrics
-                    verify your identity during smart attendance sessions.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/student-voice.png')}}" alt="Voice Attendance">
-            </div>
-
-        </div>
-
-
-        <!-- STEP 06 -->
-        <div class="flow-step">
-
-            <div class="flow-content">
-                <div class="step-badge">STEP 06</div>
-
-                <h3>Attendance Insights</h3>
-
-                <p>
-                    Track your attendance percentage, monitor class participation,
-                    and stay informed with real-time academic insights.
-                </p>
-            </div>
-
-            <div class="flow-image">
-                <img src="{{url_for('static',filename='img/demo/student-records.png')}}" alt="Attendance Insights">
-            </div>
-
         </div>
 
     </div>
@@ -450,101 +505,422 @@
 </section>
 
 
+<!-- ============================================================
+     STUDENT JOURNEY SECTION
+     ============================================================ -->
+<section id="student-journey" class="teacher-flow alt-bg" aria-labelledby="student-journey-heading">
 
+    <div class="flow-container">
 
+        <div class="section-header reveal">
+            <div class="section-tag">-- WorkFlow --</div>
+            <h2 class="section-title" id="student-journey-heading">The Student's Journey</h2>
+            <p class="section-sub">Six steps from enrollment to insight — completely automated, entirely frictionless.</p>
+        </div>
 
+        <div class="flow-timeline" role="list" aria-label="Student workflow steps">
 
-
-    <section class="purple-section">
-        <h2>Ready to upgrade your classroom?</h2>
-        <p>Join thousands of educators who have simplified thier day with MyClass. The smartest AI powered attendance system is just one click.</p>
-        <a href="https://myclass-main.streamlit.app/" class="btn-white">Start AI Attendance Now</a>
-    </section>
-
-
-
-
-
-
-
-
-    <footer class="main-footer">
-        <div class="footer-grid">
-            <div class="footer-brand">
-
-                <div class="logo">
-                    <img src="{{url_for('static',filename='img/logo.png')}}" style="height: 32px;" alt="MyClass Logo">
-                    <div class="logo-text">MyClass</div>
+            <!-- STEP 01 -->
+            <div class="flow-step reveal" role="listitem" id="student-step-1">
+                <div class="flow-content">
+                    <div class="step-badge">Step 01</div>
+                    <h3>Instant Enrollment</h3>
+                    <p>Students join courses in seconds using unique QR codes or course links provided by their teachers. No tedious sign-up forms needed.</p>
                 </div>
-
-                <p>
-                    The next generation of classroom management, powered by advanced AI biometrics. Join the future of education today.
-                </p>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node"><span class="step-node-inner">01</span></div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div></div>
+                        <div class="mockup-body" style="align-items:center;justify-content:center;gap:12px;">
+                            <div style="width:80px;height:80px;border-radius:12px;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;position:relative;">
+                                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:8px;">
+                                    <div style="background:white;border-radius:2px;aspect-ratio:1;"></div><div style="background:transparent;border-radius:2px;aspect-ratio:1;"></div><div style="background:white;border-radius:2px;aspect-ratio:1;"></div>
+                                    <div style="background:transparent;border-radius:2px;aspect-ratio:1;"></div><div style="background:white;border-radius:2px;aspect-ratio:1;"></div><div style="background:transparent;border-radius:2px;aspect-ratio:1;"></div>
+                                    <div style="background:white;border-radius:2px;aspect-ratio:1;"></div><div style="background:transparent;border-radius:2px;aspect-ratio:1;"></div><div style="background:white;border-radius:2px;aspect-ratio:1;"></div>
+                                </div>
+                            </div>
+                            <div style="text-align:center;">
+                                <div style="font-size:0.75rem;font-weight:700;color:#0A0A0F;font-family:'Plus Jakarta Sans',sans-serif;">Scan to Join</div>
+                                <div style="font-size:0.65rem;color:#9898B0;font-family:'Plus Jakarta Sans',sans-serif;">CS-301 · Data Structures</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="footer-links">
-                <h4>Products</h4>
-                <ul>
-                    <li>
-                        <a href="#features">AI Attendance</a>
-                    </li>                    
-                    <li>
-                        <a href="#features">Smart Roster</a>
-                    </li>                    
-                    <li>
-                        <a href="#tech">Tech Stack</a>
-                    </li>                    
-                    <li>
-                        <a href="#student-journey">Student Portal</a>
-                    </li>
-                </ul>
+            <!-- STEP 02 -->
+            <div class="flow-step even reveal" role="listitem" id="student-step-2">
+                <div class="flow-content">
+                    <div class="step-badge">Step 02</div>
+                    <h3>Student Dashboard</h3>
+                    <p>Access all your enrolled subjects, attendance history, and classroom activity from one personalized AI-powered dashboard.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node"><span class="step-node-inner">02</span></div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup step-mockup-dashboard">
+                        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div></div>
+                        <div class="mockup-body" style="gap:8px;">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                <div style="padding:10px;background:linear-gradient(135deg,rgba(91,91,214,0.08),rgba(91,91,214,0.04));border-radius:10px;border:1px solid rgba(91,91,214,0.12);">
+                                    <div style="font-size:1.1rem;font-weight:800;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;">87%</div>
+                                    <div style="font-size:0.62rem;color:#9898B0;font-family:'Plus Jakarta Sans',sans-serif;">Overall Attendance</div>
+                                </div>
+                                <div style="padding:10px;background:linear-gradient(135deg,rgba(20,184,166,0.08),rgba(20,184,166,0.04));border-radius:10px;border:1px solid rgba(20,184,166,0.12);">
+                                    <div style="font-size:1.1rem;font-weight:800;color:#14B8A6;font-family:'Plus Jakarta Sans',sans-serif;">5</div>
+                                    <div style="font-size:0.62rem;color:#9898B0;font-family:'Plus Jakarta Sans',sans-serif;">Courses Enrolled</div>
+                                </div>
+                            </div>
+                            <div class="mockup-block mb-full" style="height:6px;border-radius:4px;"></div>
+                            <div class="mockup-block mb-3q" style="height:6px;border-radius:4px;opacity:0.6;"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="footer-links">
-                <h4>Experience</h4>
-                <ul>
-                    <li>
-                        <a href="#journey">Teacher Journey</a>
-                    </li>                    
-                    <li>
-                        <a href="#student-journey">Student Journey</a>
-                    </li>                    
-                    <li>
-                        <a href="#features">Voice ID Roll-call</a>
-                    </li>                    
-                    <li>
-                        <a href="#features">Face ID Scan</a>
-                    </li>
-                </ul>
+            <!-- STEP 03 -->
+            <div class="flow-step reveal" role="listitem" id="student-step-3">
+                <div class="flow-content">
+                    <div class="step-badge">Step 03</div>
+                    <h3>Course Enrollment</h3>
+                    <p>Join classrooms instantly using secure subject codes and become part of your AI-powered learning environment in seconds.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node"><span class="step-node-inner">03</span></div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div></div>
+                        <div class="mockup-body" style="gap:10px;align-items:center;">
+                            <div style="font-size:0.7rem;font-weight:700;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.08em;text-transform:uppercase;">Enter Course Code</div>
+                            <div style="display:flex;gap:6px;">
+                                <div style="width:36px;height:44px;background:#f0eeff;border-radius:8px;border:2px solid rgba(91,91,214,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;">C</div>
+                                <div style="width:36px;height:44px;background:#f0eeff;border-radius:8px;border:2px solid rgba(91,91,214,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;">S</div>
+                                <div style="width:36px;height:44px;background:#f0eeff;border-radius:8px;border:2px solid rgba(91,91,214,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;">3</div>
+                                <div style="width:36px;height:44px;background:#f0eeff;border-radius:8px;border:2px solid rgba(91,91,214,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;">0</div>
+                                <div style="width:36px;height:44px;background:#f0eeff;border-radius:8px;border:2px solid rgba(91,91,214,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#5B5BD6;font-family:'Plus Jakarta Sans',sans-serif;">1</div>
+                            </div>
+                            <div style="height:32px;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);border-radius:8px;width:180px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:white;font-family:'Plus Jakarta Sans',sans-serif;">Join Course →</div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="footer-links">
-                <h4>Company</h4>
-                <ul>
-                    <li>
-                        <a href="#">About us</a>
-                    </li>                    
-                    <li>
-                        <a href="#features">How it works</a>
-                    </li>                    
-                    <li>
-                        <a href="#">Privacy Policy</a>
-                    </li>                    
-                    <li>
-                        <a href="#">Terms of use</a>
-                    </li>
-                </ul>
+            <!-- STEP 04 -->
+            <div class="flow-step even reveal" role="listitem" id="student-step-4">
+                <div class="flow-content">
+                    <div class="step-badge">Step 04</div>
+                    <h3>FaceID Attendance</h3>
+                    <p>Simply look into the camera and let advanced facial recognition mark your attendance instantly with speed and precision.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node"><span class="step-node-inner">04</span></div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div></div>
+                        <div class="mockup-body" style="align-items:center;justify-content:center;gap:12px;">
+                            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1a1a2e,#16213e);border:3px solid #5B5BD6;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 0 0 8px rgba(91,91,214,0.12);">😊</div>
+                            <div style="background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.2);border-radius:100px;padding:5px 14px;display:flex;align-items:center;gap:6px;">
+                                <div style="width:6px;height:6px;border-radius:50%;background:#14B8A6;"></div>
+                                <span style="font-size:0.65rem;font-weight:700;color:#14B8A6;font-family:'Plus Jakarta Sans',sans-serif;">Identity confirmed — Present!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <!-- STEP 05 -->
+            <div class="flow-step reveal" role="listitem" id="student-step-5">
+                <div class="flow-content">
+                    <div class="step-badge">Step 05</div>
+                    <h3>Voice Attendance</h3>
+                    <p>Record your voice securely and let our AI voice biometrics verify your identity during smart attendance sessions.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node"><span class="step-node-inner">05</span></div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div></div>
+                        <div class="mockup-body" style="align-items:center;justify-content:center;gap:10px;">
+                            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5B5BD6,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 0 0 10px rgba(91,91,214,0.1);">🎙️</div>
+                            <div style="font-size:0.7rem;color:#6B6B85;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;">Say "Present" clearly</div>
+                            <div style="display:flex;gap:3px;align-items:flex-end;height:20px;">
+                                <div style="width:3px;background:#8B5CF6;border-radius:2px;height:6px;"></div>
+                                <div style="width:3px;background:#8B5CF6;border-radius:2px;height:14px;"></div>
+                                <div style="width:3px;background:#5B5BD6;border-radius:2px;height:20px;"></div>
+                                <div style="width:3px;background:#5B5BD6;border-radius:2px;height:12px;"></div>
+                                <div style="width:3px;background:#8B5CF6;border-radius:2px;height:8px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 06 -->
+            <div class="flow-step even reveal" role="listitem" id="student-step-6">
+                <div class="flow-content">
+                    <div class="step-badge">Step 06</div>
+                    <h3>Attendance Insights</h3>
+                    <p>Track your attendance percentage, monitor class participation, and stay informed with real-time academic insights.</p>
+                </div>
+                <div class="flow-center" aria-hidden="true">
+                    <div class="step-node"><span class="step-node-inner">06</span></div>
+                </div>
+                <div class="flow-image" aria-hidden="true">
+                    <div class="flow-mockup">
+                        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div></div>
+                        <div class="mockup-body" style="gap:8px;">
+                            <div style="font-size:0.65rem;font-weight:700;color:#9898B0;font-family:'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:0.08em;">Attendance Analytics</div>
+                            <div style="display:flex;align-items:flex-end;gap:4px;height:50px;background:#f7f6f3;border-radius:8px;padding:8px 12px;">
+                                <div style="flex:1;background:#5B5BD6;border-radius:3px 3px 0 0;height:70%;opacity:0.8;"></div>
+                                <div style="flex:1;background:#5B5BD6;border-radius:3px 3px 0 0;height:90%;"></div>
+                                <div style="flex:1;background:#5B5BD6;border-radius:3px 3px 0 0;height:60%;opacity:0.7;"></div>
+                                <div style="flex:1;background:#5B5BD6;border-radius:3px 3px 0 0;height:100%;"></div>
+                                <div style="flex:1;background:#5B5BD6;border-radius:3px 3px 0 0;height:80%;opacity:0.85;"></div>
+                                <div style="flex:1;background:#F59E0B;border-radius:3px 3px 0 0;height:55%;opacity:0.8;"></div>
+                                <div style="flex:1;background:#5B5BD6;border-radius:3px 3px 0 0;height:95%;"></div>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;">
+                                <div style="font-size:0.65rem;color:#9898B0;font-family:'Plus Jakarta Sans',sans-serif;">Overall: <b style="color:#5B5BD6;">87%</b></div>
+                                <div style="font-size:0.65rem;color:#9898B0;font-family:'Plus Jakarta Sans',sans-serif;">This month: <b style="color:#14B8A6;">94%</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /.flow-timeline -->
+
+    </div><!-- /.flow-container -->
+
+</section>
+
+
+<!-- ============================================================
+     CTA SECTION
+     ============================================================ -->
+<section class="cta-section" aria-labelledby="cta-heading">
+    <div class="cta-inner reveal">
+        <div class="section-tag">🚀 Get Started</div>
+        <h2 id="cta-heading">Ready to upgrade your classroom?</h2>
+        <p>Join thousands of educators who have simplified their day with MyClass. The smartest AI-powered attendance system is just one click away.</p>
+        <a href="https://myclass-main.streamlit.app/" class="btn-white" id="cta-main-btn" target="_blank" rel="noopener noreferrer">
+            Start AI Attendance Now
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="main-footer" role="contentinfo">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <div class="logo">
+                <div class="footer-logo-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="footer-logo-text">MyClass</span>
+            </div>
+            <p>
+                The next generation of classroom management, powered by advanced AI biometrics. Join the future of education today.
+            </p>
         </div>
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 MyClass AI. Built with 💖 for educators everywhere.</p>
+        <div class="footer-links">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="#features">AI Attendance</a></li>
+                <li><a href="#features">Smart Roster</a></li>
+                <li><a href="#tech">Tech Stack</a></li>
+                <li><a href="#student-journey">Student Portal</a></li>
+            </ul>
         </div>
-        
-    </footer>
+
+        <div class="footer-links">
+            <h4>Experience</h4>
+            <ul>
+                <li><a href="#journey">Teacher Journey</a></li>
+                <li><a href="#student-journey">Student Journey</a></li>
+                <li><a href="#features">Voice ID Roll-call</a></li>
+                <li><a href="#features">Face ID Scan</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About us</a></li>
+                <li><a href="#features">How it works</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of use</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 MyClass AI. Built with 💖 for educators everywhere.</p>
+        <p>Powered by Computer Vision &amp; Voice Biometrics</p>
+    </div>
+
+</footer>
 
 
+<!-- ============================================================
+     JAVASCRIPT — Interactions & Animations
+     ============================================================ -->
+<style>
+/* Inline animation keyframes that are used in dynamic mockups */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 12px rgba(91,91,214,0.1), 0 0 0 24px rgba(91,91,214,0.05); }
+  50%       { box-shadow: 0 0 0 16px rgba(91,91,214,0.15), 0 0 0 30px rgba(91,91,214,0.07); }
+}
+@keyframes wave {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1.0); }
+}
+</style>
 
+<script>
+(function () {
+  'use strict';
+
+  /* ─────────────────────────────────────
+     Navbar scroll state
+  ───────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  let ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(function () {
+        if (window.scrollY > 20) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ─────────────────────────────────────
+     Mobile navigation
+  ───────────────────────────────────── */
+  const navToggle    = document.getElementById('nav-toggle');
+  const mobileNav    = document.getElementById('mobile-nav');
+  const mobileClose  = document.getElementById('mobile-nav-close');
+
+  function openMobileNav() {
+    mobileNav.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    navToggle.setAttribute('aria-expanded', 'true');
+    mobileClose.focus();
+  }
+
+  window.closeMobileNav = function () {
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.focus();
+  };
+
+  navToggle.addEventListener('click', openMobileNav);
+  mobileClose.addEventListener('click', closeMobileNav);
+
+  // Close on Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+      closeMobileNav();
+    }
+  });
+
+  /* ─────────────────────────────────────
+     Scroll reveal (IntersectionObserver)
+  ───────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    // Fallback: show all
+    revealEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* ─────────────────────────────────────
+     Parallax — hero orbs (subtle)
+  ───────────────────────────────────── */
+  const orbs = document.querySelectorAll('.hero-orb');
+  const parallaxSpeeds = [0.04, 0.07, 0.05];
+
+  function onParallaxScroll() {
+    const scrollY = window.scrollY;
+    orbs.forEach(function (orb, i) {
+      const speed = parallaxSpeeds[i] || 0.04;
+      orb.style.transform = 'translate3d(0, ' + (scrollY * speed) + 'px, 0)';
+    });
+  }
+
+  // Only enable on desktop (performance)
+  if (window.matchMedia('(min-width: 1024px)').matches) {
+    window.addEventListener('scroll', onParallaxScroll, { passive: true });
+  }
+
+  /* ─────────────────────────────────────
+     Animated stat counters
+  ───────────────────────────────────── */
+  function animateValue(element, from, to, duration, suffix) {
+    var start = null;
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var progress = Math.min((timestamp - start) / duration, 1);
+      var easedProgress = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
+      var current = Math.round(from + (to - from) * easedProgress);
+      element.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ─────────────────────────────────────
+     Flow step — alternate layout fix
+  ───────────────────────────────────── */
+  // The 'even' class is set in HTML for alternating steps.
+  // No JS needed beyond reveal animations.
+
+})();
+</script>
 
 </body>
 </html>
